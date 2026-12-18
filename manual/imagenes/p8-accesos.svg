@@ -1,0 +1,73 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='288' font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" viewBox='0 0 760 288' role='img' aria-label='El script se confundía con el proceso que lo lanzaba' font-size='11.5'>
+<rect width='760' height='288' fill='#ffffff'/>
+<defs>
+<marker id='p8-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+<path d='M0 0L10 5L0 10z' fill='#b9b8b0'/>
+</marker>
+</defs>
+<text x='24' y='30' font-size='15' font-weight='600' fill='#141413'>El script se confundía con el proceso que lo lanzaba</text>
+<text x='24' y='62' font-size='13' fill='#5e5d59'>Antes</text>
+<text x='24' y='182' font-size='13' fill='#5e5d59'>Ahora</text>
+<g fill='none' stroke='#b9b8b0' stroke-width='1.25'>
+<g>
+<path d='M184 108h24' marker-end='url(#p8-arrow)'/>
+<path d='M184 228h24' marker-end='url(#p8-arrow)'/>
+</g>
+<g>
+<path d='M368 108h24' marker-end='url(#p8-arrow)'/>
+<path d='M368 228h24' marker-end='url(#p8-arrow)'/>
+</g>
+<g>
+<path d='M552 108h24' marker-end='url(#p8-arrow)'/>
+<path d='M552 228h24' marker-end='url(#p8-arrow)'/>
+</g>
+</g>
+<g>
+<rect x='24' y='72' width='160' height='72' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='36' y='96' font-size='13' font-weight='600' fill='#141413'>cron</text>
+<text x='36' y='114' fill='#141413'>Lanza el script al</text>
+<text x='36' y='130' fill='#141413'>encender control1</text>
+</g>
+<g>
+<rect x='208' y='72' width='160' height='72' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='220' y='96' font-size='13' font-weight='600' fill='#141413'>Proceso de cron</text>
+<text x='220' y='114' fill='#141413'>Lleva el nombre</text>
+<text x='220' y='130' fill='#141413'>del script</text>
+</g>
+<g>
+<rect x='392' y='72' width='160' height='72' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='404' y='96' font-size='13' font-weight='600' fill='#141413'>accesos.sh</text>
+<text x='404' y='114' fill='#141413'>Cuenta 2 procesos</text>
+<text x='404' y='130' fill='#141413'>con su nombre</text>
+</g>
+<g>
+<rect x='576' y='72' width='160' height='72' rx='8' fill='#c93a3a' fill-opacity='0.12' stroke='#c93a3a' stroke-width='2'/>
+<text x='588' y='96' font-size='13' font-weight='600' fill='#141413'>Se cierra</text>
+<text x='588' y='114' fill='#141413'>Cree que ya está</text>
+<text x='588' y='130' fill='#141413'>en marcha</text>
+</g>
+<g>
+<rect x='24' y='192' width='160' height='72' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='36' y='216' font-size='13' font-weight='600' fill='#141413'>cron, igual</text>
+<text x='36' y='234' fill='#141413'>Lanza el script al</text>
+<text x='36' y='250' fill='#141413'>encender control1</text>
+</g>
+<g>
+<rect x='208' y='192' width='160' height='72' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='220' y='216' font-size='13' font-weight='600' fill='#141413'>accesos.sh</text>
+<text x='220' y='234' fill='#141413'>Pide un archivo</text>
+<text x='220' y='250' fill='#141413'>de bloqueo</text>
+</g>
+<g>
+<rect x='392' y='192' width='160' height='72' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='404' y='216' font-size='13' font-weight='600' fill='#141413'>Está libre</text>
+<text x='404' y='234' fill='#141413'>Solo puede tenerlo</text>
+<text x='404' y='250' fill='#141413'>un script a la vez</text>
+</g>
+<g>
+<rect x='576' y='192' width='160' height='72' rx='8' fill='#1f9a3d' fill-opacity='0.12' stroke='#1f9a3d' stroke-width='2'/>
+<text x='588' y='216' font-size='13' font-weight='600' fill='#141413'>Abre los accesos</text>
+<text x='588' y='234' fill='#141413'>Puertos 9090, 9093</text>
+<text x='588' y='250' fill='#141413'>y 8428</text>
+</g>
+</svg>

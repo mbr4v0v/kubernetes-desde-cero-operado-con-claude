@@ -1,0 +1,42 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='488' font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" viewBox='0 0 760 488' role='img' aria-label='Cada etapa necesita que la anterior funcione' font-size='11.5'>
+<rect width='760' height='488' fill='#ffffff'/>
+<defs>
+<marker id='inst-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+<path d='M0 0L10 5L0 10z' fill='#b9b8b0'/>
+</marker>
+</defs>
+<text x='24' y='30' font-size='15' font-weight='600' fill='#141413'>Cada etapa necesita que la anterior funcione</text>
+<g>
+<rect x='24' y='52' width='712' height='52' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+<rect x='24' y='124' width='712' height='52' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+<rect x='24' y='196' width='712' height='52' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+<rect x='24' y='268' width='712' height='52' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+<rect x='24' y='340' width='712' height='52' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+<rect x='24' y='412' width='712' height='52' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+</g>
+<g fill='none' stroke='#b9b8b0' stroke-width='1.25'>
+<path d='M380 104v20' marker-end='url(#inst-arrow)'/>
+<path d='M380 176v20' marker-end='url(#inst-arrow)'/>
+<path d='M380 248v20' marker-end='url(#inst-arrow)'/>
+<path d='M380 320v20' marker-end='url(#inst-arrow)'/>
+<path d='M380 392v20' marker-end='url(#inst-arrow)'/>
+</g>
+<text x='40' y='74' font-size='13' font-weight='600' fill='#141413'>Máquinas · capítulo 9</text>
+<text x='40' y='92' fill='#141413'>Swap apagada, containerd y paquetes de Kubernetes</text>
+<text x='720' y='83' text-anchor='end' fill='#5e5d59'>en las cuatro máquinas</text>
+<text x='40' y='146' font-size='13' font-weight='600' fill='#141413'>Clúster · capítulos 10 y 11</text>
+<text x='40' y='164' fill='#141413'>kubeadm y Cilium en control1; después se unen los tres workers</text>
+<text x='720' y='155' text-anchor='end' fill='#5e5d59'>en control1 y en los workers</text>
+<text x='40' y='218' font-size='13' font-weight='600' fill='#141413'>Almacenamiento y consumo · capítulos 12 y 13</text>
+<text x='40' y='236' fill='#141413'>local-path-provisioner y metrics-server</text>
+<text x='720' y='227' text-anchor='end' fill='#5e5d59'>desde control1</text>
+<text x='40' y='290' font-size='13' font-weight='600' fill='#141413'>Monitoreo · capítulos 14 a 16</text>
+<text x='40' y='308' fill='#141413'>Prometheus, Grafana, Alertmanager, VictoriaMetrics y certificados</text>
+<text x='720' y='299' text-anchor='end' fill='#5e5d59'>desde control1</text>
+<text x='40' y='362' font-size='13' font-weight='600' fill='#141413'>Respaldos · capítulos 17 y 18</text>
+<text x='40' y='380' fill='#141413'>SeaweedFS guarda los archivos y Velero los crea</text>
+<text x='720' y='371' text-anchor='end' fill='#5e5d59'>desde control1</text>
+<text x='40' y='434' font-size='13' font-weight='600' fill='#141413'>Verificación · capítulo 19</text>
+<text x='40' y='452' fill='#141413'>Lista final antes de dar la instalación por buena</text>
+<text x='720' y='443' text-anchor='end' fill='#5e5d59'>desde control1</text>
+</svg>

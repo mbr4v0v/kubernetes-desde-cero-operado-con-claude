@@ -1,0 +1,20 @@
+# Valores para el chart vm/victoria-metrics-single (https://victoriametrics.github.io/helm-charts/), versión 0.53.0.
+# Guarda 3 meses de métricas. Prometheus le envía una copia por remote_write
+# (ver prometheus.prometheusSpec.remoteWrite en kube-prometheus-stack.yaml).
+
+server:
+  fullnameOverride: victoria-metrics
+  retentionPeriod: 3   # meses
+  persistentVolume:
+    enabled: true
+    # PVC creado a mano en monitoreo/volumenes.yaml (PV en worker3).
+    existingClaim: victoria-metrics
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+  # Que Prometheus recoja las métricas propias de VictoriaMetrics.
+  serviceMonitor:
+    enabled: true

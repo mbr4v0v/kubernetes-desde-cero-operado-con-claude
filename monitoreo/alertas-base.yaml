@@ -1,0 +1,51 @@
+# Alertas propias. Las de nodos caídos (KubeNodeNotReady) y disco casi lleno
+# ya vienen en kube-prometheus-stack; estas agregan umbrales más tempranos.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: laboratorio
+  namespace: monitoring
+spec:
+  groups:
+    - name: laboratorio
+      rules:
+        - alert: DiscoSobre80
+          expr: |
+            (1 - node_filesystem_avail_bytes{mountpoint="/", fstype!~"tmpfs|overlay"}
+                 / node_filesystem_size_bytes{mountpoint="/", fstype!~"tmpfs|overlay"}) * 100 > 80
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Disco sobre 80% en {{ $labels.instance }}"
+            description: "El disco raíz está al {{ $value | humanize }}%."
+
+        # Usa el estado del nodo (kube-state-metrics) y no up{job="node-exporter"}:
+        # si el nodo se apaga, su pod puede salir de los targets y up nunca llega a 0.
+        - alert: NodoNoResponde
+          expr: kube_node_status_condition{condition="Ready", status="true"} == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.node }} no responde"
+            description: "El nodo {{ $labels.node }} no está Ready desde hace 5 minutos."
+
+        # Requiere x509-certificate-exporter.
+        - alert: CertificadoVenceEn30Dias
+          expr: (x509_cert_not_after - time()) / 86400 < 30
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: "Un certificado vence en menos de 30 días"
+            description: "{{ $labels.filepath }}{{ $labels.secret_name }} vence en {{ $value | humanize }} días."
+
+        - alert: CertificadoVenceEn7Dias
+          expr: (x509_cert_not_after - time()) / 86400 < 7
+          for: 1h
+          labels:
+            severity: critical
+          annotations:
+            summary: "Un certificado vence en menos de 7 días"
+            description: "{{ $labels.filepath }}{{ $labels.secret_name }} vence en {{ $value | humanize }} días."

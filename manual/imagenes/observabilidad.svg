@@ -1,0 +1,67 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='396' font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" viewBox='0 0 760 396' role='img' aria-label='Hoy solo el camino de las métricas está completo' font-size='11.5'>
+<rect width='760' height='396' fill='#ffffff'/>
+<defs>
+<marker id='obs-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+<path d='M0 0L10 5L0 10z' fill='#b9b8b0'/>
+</marker>
+</defs>
+<text x='24' y='30' font-size='15' font-weight='600' fill='#141413'>Hoy solo el camino de las métricas está completo</text>
+<g fill='none' stroke='#b9b8b0' stroke-width='1.25'>
+<path d='M132 88V136' marker-end='url(#obs-arrow)'/>
+<path d='M132 196V220' marker-end='url(#obs-arrow)'/>
+<path d='M132 280V304' marker-end='url(#obs-arrow)'/>
+<path d='M380 88V136' stroke-dasharray='5 4' marker-end='url(#obs-arrow)'/>
+<path d='M628 88V136' stroke-dasharray='5 4' marker-end='url(#obs-arrow)'/>
+<path d='M380 196V220' stroke-dasharray='5 4' marker-end='url(#obs-arrow)'/>
+<path d='M628 196V220' stroke-dasharray='5 4' marker-end='url(#obs-arrow)'/>
+<path d='M380 280V304' stroke-dasharray='5 4' marker-end='url(#obs-arrow)'/>
+<path d='M628 280V304' stroke-dasharray='5 4' marker-end='url(#obs-arrow)'/>
+</g>
+<g>
+<rect x='24' y='48' width='712' height='40' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='380' y='73' text-anchor='middle' font-size='13' font-weight='600' fill='#141413'>Nodos y aplicaciones del clúster</text>
+</g>
+<text x='142' y='116' fill='#5e5d59'>métricas</text>
+<text x='390' y='116' fill='#5e5d59'>logs</text>
+<text x='638' y='116' fill='#5e5d59'>trazas</text>
+<g>
+<rect x='24' y='136' width='216' height='60' rx='8' fill='#2a78d6' fill-opacity='0.12' stroke='#2a78d6' stroke-width='2'/>
+<text x='40' y='160' font-size='13' font-weight='600' fill='#141413'>Prometheus</text>
+<text x='40' y='179' fill='#141413'>Recoge los números</text>
+</g>
+<g>
+<rect x='24' y='220' width='216' height='60' rx='8' fill='#2a78d6' fill-opacity='0.12' stroke='#2a78d6' stroke-width='2'/>
+<text x='40' y='244' font-size='13' font-weight='600' fill='#141413'>VictoriaMetrics</text>
+<text x='40' y='263' fill='#141413'>Guarda una copia aparte</text>
+</g>
+<g>
+<rect x='272' y='136' width='216' height='60' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-dasharray='5 4'/>
+<text x='288' y='160' font-size='13' font-weight='600' fill='#141413'>Recolector de logs</text>
+<text x='288' y='179' fill='#141413'>Lee los mensajes de los pods</text>
+</g>
+<g>
+<rect x='272' y='220' width='216' height='60' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-dasharray='5 4'/>
+<text x='288' y='244' font-size='13' font-weight='600' fill='#141413'>VictoriaLogs o Loki</text>
+<text x='288' y='263' fill='#141413'>Guarda y permite buscar</text>
+</g>
+<g>
+<rect x='520' y='136' width='216' height='60' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-dasharray='5 4'/>
+<text x='536' y='160' font-size='13' font-weight='600' fill='#141413'>OpenTelemetry</text>
+<text x='536' y='179' fill='#141413'>Sigue cada petición</text>
+</g>
+<g>
+<rect x='520' y='220' width='216' height='60' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25' stroke-dasharray='5 4'/>
+<text x='536' y='244' font-size='13' font-weight='600' fill='#141413'>Tempo o Jaeger</text>
+<text x='536' y='263' fill='#141413'>Guarda los recorridos</text>
+</g>
+<g>
+<rect x='24' y='304' width='712' height='40' rx='8' fill='none' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='380' y='329' text-anchor='middle' font-size='13' font-weight='600' fill='#141413'>Grafana: una sola pantalla para consultar todo</text>
+</g>
+<g>
+<line x1='24' x2='56' y1='368' y2='368' stroke='#2a78d6' stroke-width='2'/>
+<text x='64' y='372' fill='#5e5d59'>instalado</text>
+<line x1='144' x2='176' y1='368' y2='368' stroke='#b9b8b0' stroke-width='1.25' stroke-dasharray='5 4'/>
+<text x='184' y='372' fill='#5e5d59'>propuesto, sin instalar</text>
+</g>
+</svg>

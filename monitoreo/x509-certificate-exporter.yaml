@@ -1,0 +1,61 @@
+# Valores para el chart x509-certificate-exporter (https://charts.enix.io), versión 4.2.6.
+# Revisar contra la versión del chart antes de instalar.
+
+# Panel de Grafana, cargado por el sidecar que trae kube-prometheus-stack.
+grafana:
+  createDashboard: true
+
+# Secrets de Cilium y Hubble en kube-system.
+secretsExporter:
+  includeNamespaces:
+    - kube-system
+  secretTypes:
+    - type: kubernetes.io/tls
+      key: tls.crt
+    # cilium-ca es Opaque: su certificado está en ca.crt.
+    - type: Opaque
+      key: ca.crt
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      memory: 128Mi
+
+# Archivos de kubeadm, solo en control1. Se listan los .crt uno por uno para no
+# leer las claves (.key), que el exportador contaría como errores.
+hostPathsExporter:
+  daemonSets:
+    control1:
+      nodeSelector:
+        node-role.kubernetes.io/control-plane: ""
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      watchFiles:
+        - /etc/kubernetes/pki/ca.crt
+        - /etc/kubernetes/pki/apiserver.crt
+        - /etc/kubernetes/pki/apiserver-etcd-client.crt
+        - /etc/kubernetes/pki/apiserver-kubelet-client.crt
+        - /etc/kubernetes/pki/front-proxy-ca.crt
+        - /etc/kubernetes/pki/front-proxy-client.crt
+        - /etc/kubernetes/pki/etcd/ca.crt
+        - /etc/kubernetes/pki/etcd/healthcheck-client.crt
+        - /etc/kubernetes/pki/etcd/peer.crt
+        - /etc/kubernetes/pki/etcd/server.crt
+      # No se leen los kubeconfig (admin.conf, super-admin.conf,
+      # controller-manager.conf, scheduler.conf): traen la clave privada de
+      # administrador. Sus certificados vencen junto con los de pki; revisarlos
+      # con `sudo kubeadm certs check-expiration`.
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      memory: 128Mi
+
+# El chart trae sus propias alertas (CertificateRenewal a 28 días y
+# CertificateExpiration a 14). Las de monitoreo/alertas-base.yaml avisan a 30 y 7.
+prometheusRules:
+  create: true

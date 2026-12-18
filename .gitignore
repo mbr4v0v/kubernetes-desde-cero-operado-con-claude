@@ -1,0 +1,7 @@
+# Claves reales: solo se publican las plantillas .example
+respaldo/credentials-velero
+respaldo/seaweedfs-secret.yaml
+.env
+*.pem
+*.key
+*.log

@@ -1,0 +1,122 @@
+# Dos pares de PV y PVC creados a mano, sin provisioner.
+# Cada PV es una carpeta en un worker (hostPath) y queda fijo a ese nodo con nodeAffinity.
+# La carpeta se crea sola al montar el volumen (DirectoryOrCreate).
+# reclaimPolicy Retain: si se borra el PVC, los datos quedan en el nodo.
+# claimRef ata cada PV a su PVC, para que ningún otro PVC lo tome.
+
+# --- Par 1: datos de VictoriaMetrics, en worker3 ---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: victoria-metrics
+  labels:
+    volumen: victoria-metrics
+spec:
+  capacity:
+    storage: 20Gi
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  claimRef:
+    namespace: monitoring
+    name: victoria-metrics
+  hostPath:
+    path: /opt/volumenes/victoria-metrics
+    type: DirectoryOrCreate
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values: [worker3]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: victoria-metrics
+  namespace: monitoring
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: manual
+  volumeName: victoria-metrics
+  resources:
+    requests:
+      storage: 20Gi
+---
+# --- Par 2: prueba, en worker1 ---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: prueba
+  labels:
+    volumen: prueba
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  claimRef:
+    namespace: default
+    name: prueba
+  hostPath:
+    path: /opt/volumenes/prueba
+    type: DirectoryOrCreate
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values: [worker1]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: prueba
+  namespace: default
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: manual
+  volumeName: prueba
+  resources:
+    requests:
+      storage: 1Gi
+---
+# Pod que queda conectado al volumen de prueba. Cada minuto agrega una línea
+# con la fecha a /datos/registro.txt, así se ve que el volumen sigue escribiendo.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prueba-volumen
+  namespace: default
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: prueba-volumen
+  template:
+    metadata:
+      labels:
+        app: prueba-volumen
+    spec:
+      containers:
+        - name: prueba
+          image: busybox:1.36
+          command: ["sh", "-c", "while true; do date >> /datos/registro.txt; sleep 60; done"]
+          resources:
+            requests:
+              cpu: 5m
+              memory: 8Mi
+            limits:
+              memory: 32Mi
+          volumeMounts:
+            - name: datos
+              mountPath: /datos
+      volumes:
+        - name: datos
+          persistentVolumeClaim:
+            claimName: prueba

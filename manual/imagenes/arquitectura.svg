@@ -1,0 +1,55 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='512' font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" viewBox='0 0 760 512' role='img' aria-label='control1 coordina y tres workers ejecutan las aplicaciones' font-size='12'>
+<rect width='760' height='512' fill='#ffffff'/>
+<defs>
+<marker id='arq-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+<path d='M0 0L10 5L0 10z' fill='#b9b8b0'/>
+</marker>
+</defs>
+<text x='24' y='30' font-size='15' font-weight='600' fill='#141413'>control1 coordina y tres workers ejecutan las aplicaciones</text>
+<g fill='none' stroke='#b9b8b0' stroke-width='1.25'>
+<path d='M380 92V152' marker-end='url(#arq-arrow)'/>
+<path d='M137 240V292' marker-end='url(#arq-arrow)'/>
+<path d='M380 240V292' marker-end='url(#arq-arrow)'/>
+<path d='M623 240V292' marker-end='url(#arq-arrow)'/>
+</g>
+<g>
+<rect x='267' y='52' width='226' height='40' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='380' y='77' text-anchor='middle' font-size='13' font-weight='600' fill='#141413'>Tu PC, en la red local</text>
+</g>
+<text x='394' y='118' font-size='11.5' fill='#5e5d59'>Grafana 32000 · Prometheus 30090</text>
+<text x='394' y='134' font-size='11.5' fill='#5e5d59'>Alertmanager 30093 · S3 31000</text>
+<g>
+<rect x='24' y='152' width='712' height='88' rx='8' fill='#2a78d6' fill-opacity='0.12' stroke='#2a78d6' stroke-width='2'/>
+<text x='40' y='177' font-size='13' font-weight='600' fill='#141413'>control1 · control plane · 192.0.2.10</text>
+<text x='40' y='199' fill='#141413'>API de Kubernetes, scheduler, controller-manager y etcd (la base de datos del clúster)</text>
+<text x='40' y='219' fill='#141413'>CoreDNS, operador de Cilium y Hubble Relay. Su taint impide que reciba aplicaciones</text>
+</g>
+<text x='394' y='270' font-size='11.5' fill='#5e5d59'>reparte los pods</text>
+<g>
+<rect x='24' y='292' width='226' height='136' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='36' y='316' font-size='13' font-weight='600' fill='#141413'>worker1 · 192.0.2.11</text>
+<text x='36' y='338' fill='#141413'>Velero</text>
+<text x='36' y='356' fill='#141413'>SeaweedFS, 20 Gi</text>
+<text x='36' y='374' fill='#141413'>Alertmanager, 2 Gi</text>
+<text x='36' y='392' fill='#141413'>Operador de Prometheus</text>
+<text x='36' y='410' fill='#141413'>Exportador de certificados</text>
+</g>
+<g>
+<rect x='267' y='292' width='226' height='136' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='279' y='316' font-size='13' font-weight='600' fill='#141413'>worker2 · 192.0.2.12</text>
+<text x='279' y='338' fill='#141413'>Prometheus, 20 Gi</text>
+<text x='279' y='356' fill='#141413'>kube-state-metrics</text>
+<text x='279' y='374' fill='#141413'>local-path-provisioner</text>
+</g>
+<g>
+<rect x='510' y='292' width='226' height='136' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='522' y='316' font-size='13' font-weight='600' fill='#141413'>worker3 · 192.0.2.13</text>
+<text x='522' y='338' fill='#141413'>Grafana, 5 Gi</text>
+<text x='522' y='356' fill='#141413'>VictoriaMetrics, 20 Gi</text>
+<text x='522' y='374' fill='#141413'>metrics-server</text>
+</g>
+<g>
+<rect x='24' y='444' width='712' height='44' rx='8' fill='#eeede8' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='380' y='471' text-anchor='middle' fill='#141413'>En los cuatro nodos: Cilium y Envoy (red) y node-exporter (métricas de la máquina)</text>
+</g>
+</svg>

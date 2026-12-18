@@ -1,0 +1,91 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: poc-alertas
+  namespace: monitoring
+spec:
+  groups:
+  - name: poc-nodos
+    rules:
+    - alert: NodoCPUAlta
+      annotations:
+        description: La CPU del nodo está al {{ $value | humanize }}% desde hace 15 minutos.
+        summary: CPU sobre 90% en {{ $labels.instance }}
+      expr: (1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m]))) * 100 > 90
+      for: 15m
+      labels:
+        severity: warning
+    - alert: NodoMemoriaAlta
+      annotations:
+        description: La memoria del nodo está al {{ $value | humanize }}%.
+        summary: Memoria sobre 85% en {{ $labels.instance }}
+      expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 85
+      for: 10m
+      labels:
+        severity: warning
+  - name: poc-workloads
+    rules:
+    - alert: PodReiniciosFrecuentes
+      annotations:
+        description: El contenedor {{ $labels.container }} se ha reiniciado {{ $value | humanize }} veces en la última hora.
+        summary: '{{ $labels.namespace }}/{{ $labels.pod }} se reinicia con frecuencia'
+      expr: increase(kube_pod_container_status_restarts_total[1h]) > 3
+      for: 5m
+      labels:
+        severity: warning
+  - name: poc-servicios
+    rules:
+    - alert: SeaweedFSCaido
+      annotations:
+        description: El deployment minio/seaweedfs no tiene réplicas disponibles; los backups de Velero fallarán.
+        summary: SeaweedFS (S3 de Velero) no está disponible
+      expr: kube_deployment_status_replicas_available{namespace="minio", deployment="seaweedfs"} < 1
+      for: 5m
+      labels:
+        severity: critical
+    - alert: VictoriaMetricsCaido
+      annotations:
+        description: Prometheus no puede leer las métricas de VictoriaMetrics; el almacenamiento a largo plazo no recibe datos.
+        summary: VictoriaMetrics no responde
+      expr: absent(up{job="victoria-metrics"} == 1)
+      for: 5m
+      labels:
+        namespace: monitoring
+        severity: critical
+    - alert: GrafanaCaido
+      annotations:
+        description: Prometheus no puede leer las métricas de Grafana desde hace 5 minutos.
+        summary: Grafana no responde
+      expr: absent(up{job="prometheus-grafana"} == 1)
+      for: 5m
+      labels:
+        namespace: monitoring
+        severity: warning
+  - name: poc-velero
+    rules:
+    - alert: VeleroCaido
+      annotations:
+        description: Prometheus no recibe métricas de Velero; no hay garantía de que los backups funcionen.
+        summary: Velero no responde
+      expr: absent(up{namespace="velero"} == 1)
+      for: 5m
+      labels:
+        namespace: velero
+        severity: critical
+    - alert: VeleroBackupFallido
+      annotations:
+        description: 'Ha fallado al menos un backup en la última hora (schedule: "{{ $labels.schedule }}"). Revisa con "velero backup get".'
+        summary: Un backup de Velero ha fallado
+      expr: increase(velero_backup_failure_total[1h]) > 0 or increase(velero_backup_partial_failure_total[1h]) > 0
+      labels:
+        namespace: velero
+        severity: warning
+    - alert: VeleroSinBackupReciente
+      annotations:
+        description: El último backup correcto fue hace {{ $value | humanizeDuration }}.
+        summary: El schedule {{ $labels.schedule }} lleva más de 25 h sin backup correcto
+      expr: (time() - velero_backup_last_successful_timestamp{schedule!=""}) > 25 * 3600
+      for: 15m
+      labels:
+        namespace: velero
+        severity: warning

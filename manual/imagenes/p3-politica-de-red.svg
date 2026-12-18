@@ -1,0 +1,46 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='256' font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" viewBox='0 0 760 256' role='img' aria-label='La política miraba una dirección que ya había cambiado' font-size='11.5'>
+<rect width='760' height='256' fill='#ffffff'/>
+<defs>
+<marker id='p3-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+<path d='M0 0L10 5L0 10z' fill='#b9b8b0'/>
+</marker>
+</defs>
+<text x='24' y='30' font-size='15' font-weight='600' fill='#141413'>La política miraba una dirección que ya había cambiado</text>
+<g fill='none' stroke='#b9b8b0' stroke-width='1.25'>
+<path d='M176 92H232' marker-end='url(#p3-arrow)'/>
+<path d='M448 92H504' marker-end='url(#p3-arrow)'/>
+<path d='M448 208H504' marker-end='url(#p3-arrow)'/>
+</g>
+<g fill='none' stroke='#c93a3a' stroke-width='2'>
+<path d='M620 128V184' stroke-dasharray='5 4'/>
+<path d='M612 148L628 164M628 148L612 164'/>
+</g>
+<g>
+<rect x='24' y='56' width='152' height='72' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='40' y='80' font-size='13' font-weight='600' fill='#141413'>Tu PC</text>
+<text x='40' y='100' fill='#141413'>192.0.2.x</text>
+</g>
+<g>
+<rect x='232' y='56' width='216' height='72' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='248' y='80' font-size='13' font-weight='600' fill='#141413'>control1</text>
+<text x='248' y='98' fill='#141413'>Cilium cambia el origen</text>
+<text x='248' y='114' fill='#141413'>por 10.0.0.20</text>
+</g>
+<g>
+<rect x='504' y='56' width='232' height='72' rx='8' fill='#c93a3a' fill-opacity='0.12' stroke='#c93a3a' stroke-width='2'/>
+<text x='520' y='80' font-size='13' font-weight='600' fill='#141413'>Política de red</text>
+<text x='520' y='98' fill='#141413'>Solo acepta 192.0.2.0/24</text>
+<text x='520' y='114' fill='#141413'>10.0.0.20 queda fuera</text>
+</g>
+<text x='640' y='160' fill='#5e5d59'>bloqueado</text>
+<g>
+<rect x='24' y='184' width='424' height='48' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='40' y='205' font-size='13' font-weight='600' fill='#141413'>La prueba hecha en control1 respondía 200</text>
+<text x='40' y='222' fill='#141413'>Por eso parecía que todo funcionaba</text>
+</g>
+<g>
+<rect x='504' y='184' width='232' height='48' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='520' y='205' font-size='13' font-weight='600' fill='#141413'>Grafana y los demás</text>
+<text x='520' y='222' fill='#141413'>Les llegaba control1, pero no la red</text>
+</g>
+</svg>

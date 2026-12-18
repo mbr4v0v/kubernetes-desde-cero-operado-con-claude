@@ -1,0 +1,33 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='176' font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" viewBox='0 0 760 176' role='img' aria-label='Se entra por control1 y Cilium lleva hasta Grafana, en otro nodo' font-size='11.5'>
+<rect width='760' height='176' fill='#ffffff'/>
+<defs>
+<marker id='np-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+<path d='M0 0L10 5L0 10z' fill='#b9b8b0'/>
+</marker>
+</defs>
+<text x='24' y='30' font-size='15' font-weight='600' fill='#141413'>Se entra por control1 y Cilium lleva hasta Grafana, en otro nodo</text>
+<g fill='none' stroke='#b9b8b0' stroke-width='1.25'>
+<path d='M200 120H264' marker-end='url(#np-arrow)'/>
+<path d='M480 120H560' marker-end='url(#np-arrow)'/>
+</g>
+<text x='232' y='112' text-anchor='middle' fill='#5e5d59'>red local</text>
+<text x='512' y='112' text-anchor='middle' fill='#5e5d59'>túnel</text>
+<g>
+<rect x='24' y='60' width='176' height='92' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='40' y='84' font-size='13' font-weight='600' fill='#141413'>Tu PC</text>
+<text x='40' y='106' fill='#141413'>Abre en el navegador</text>
+<text x='40' y='122' fill='#141413'>192.0.2.10:32000</text>
+</g>
+<g>
+<rect x='264' y='60' width='216' height='92' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='280' y='84' font-size='13' font-weight='600' fill='#141413'>control1</text>
+<text x='280' y='106' fill='#141413'>Cilium recibe el puerto 32000</text>
+<text x='280' y='122' fill='#141413'>y busca el Service de Grafana</text>
+</g>
+<g>
+<rect x='544' y='60' width='192' height='92' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='560' y='84' font-size='13' font-weight='600' fill='#141413'>worker3</text>
+<rect x='560' y='100' width='160' height='40' rx='8' fill='#2a78d6' fill-opacity='0.12' stroke='#2a78d6' stroke-width='2'/>
+<text x='640' y='125' text-anchor='middle' font-size='13' fill='#141413'>Pod de Grafana</text>
+</g>
+</svg>

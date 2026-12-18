@@ -1,0 +1,60 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='660' font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" viewBox='0 0 760 660' role='img' aria-label='Claude mira y propone; tú apruebas antes de cada cambio' font-size='11.5'>
+<rect width='760' height='660' fill='#ffffff'/>
+<defs>
+<marker id='rut-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+<path d='M0 0L10 5L0 10z' fill='#b9b8b0'/>
+</marker>
+</defs>
+<text x='24' y='28' font-size='15' font-weight='600' fill='#141413'>Claude mira y propone; tú apruebas antes de cada cambio</text>
+<g>
+<rect x='32' y='44' width='316' height='592' rx='8' fill='#eeede8'/>
+<rect x='412' y='44' width='316' height='592' rx='8' fill='#eeede8'/>
+</g>
+<text x='190' y='68' text-anchor='middle' font-size='13' font-weight='600' fill='#5e5d59'>Tú</text>
+<text x='570' y='68' text-anchor='middle' font-size='13' font-weight='600' fill='#5e5d59'>Claude</text>
+<g fill='none' stroke='#b9b8b0' stroke-width='1.25'>
+<path d='M340 112H570V164' marker-end='url(#rut-arrow)'/>
+<path d='M570 220V244' marker-end='url(#rut-arrow)'/>
+<path d='M420 272H190V324' marker-end='url(#rut-arrow)'/>
+<path d='M340 352H570V404' marker-end='url(#rut-arrow)'/>
+<path d='M420 432H190V484' marker-end='url(#rut-arrow)'/>
+<path d='M340 512H570V564' marker-end='url(#rut-arrow)'/>
+<path d='M40 512H16V192H420' stroke-dasharray='5 4' marker-end='url(#rut-arrow)'/>
+</g>
+<text x='44' y='184' fill='#5e5d59'>si algo falla, se vuelve a mirar</text>
+<g>
+<rect x='40' y='84' width='300' height='56' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='56' y='107' font-size='13' font-weight='600' fill='#141413'>Escribes la tarea</text>
+<text x='56' y='126' fill='#141413'>Qué quieres lograr y cómo se comprueba</text>
+</g>
+<g>
+<rect x='420' y='164' width='300' height='56' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='436' y='187' font-size='13' font-weight='600' fill='#141413'>Revisa el estado actual</text>
+<text x='436' y='206' fill='#141413'>Solo lectura, sin cambiar nada</text>
+</g>
+<g>
+<rect x='420' y='244' width='300' height='56' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='436' y='267' font-size='13' font-weight='600' fill='#141413'>Propone un cambio</text>
+<text x='436' y='286' fill='#141413'>Muestra el comando y explica qué hace</text>
+</g>
+<g>
+<rect x='40' y='324' width='300' height='56' rx='8' fill='#2a78d6' fill-opacity='0.12' stroke='#2a78d6' stroke-width='2'/>
+<text x='56' y='347' font-size='13' font-weight='600' fill='#141413'>Apruebas o corriges</text>
+<text x='56' y='366' fill='#141413'>Lees el comando antes de aceptarlo</text>
+</g>
+<g>
+<rect x='420' y='404' width='300' height='56' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='436' y='427' font-size='13' font-weight='600' fill='#141413'>Aplica y prueba</text>
+<text x='436' y='446' fill='#141413'>Un solo cambio a la vez</text>
+</g>
+<g>
+<rect x='40' y='484' width='300' height='56' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='56' y='507' font-size='13' font-weight='600' fill='#141413'>Compruebas desde otra máquina</text>
+<text x='56' y='526' fill='#141413'>Lo que abre en control1 puede fallar en la red</text>
+</g>
+<g>
+<rect x='420' y='564' width='300' height='56' rx='8' fill='none' fill-opacity='1' stroke='#b9b8b0' stroke-width='1.25'/>
+<text x='436' y='587' font-size='13' font-weight='600' fill='#141413'>Documenta y guarda</text>
+<text x='436' y='606' fill='#141413'>README al día y trabajo en GitHub</text>
+</g>
+</svg>
